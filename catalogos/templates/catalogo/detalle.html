@@ -1,0 +1,37 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}
+{{ juego.nombre }}
+{% endblock %}
+
+{% block content %}
+
+<section>
+    <article class="juego">
+
+        <h2>{{ juego.nombre }}</h2>
+
+        <p><strong>Género:</strong> {{ juego.genero }}</p>
+
+        <p><strong>Precio:</strong> ${{ juego.precio }}</p>
+
+        <h3>Desarrollador</h3>
+
+        <p><strong>Nombre:</strong> {{ juego.desarrollador.nombre }}</p>
+
+        <p><strong>País:</strong> {{ juego.desarrollador.pais }}</p>
+
+        {% if juego.stock > 0 %}
+            <p>✅ Videojuego disponible</p>
+        {% else %}
+            <p>❌ Videojuego agotado</p>
+        {% endif %}
+
+        <a href="{% url 'lista' %}">
+            ← Volver al catálogo
+        </a>
+
+    </article>
+</section>
+
+{% endblock %}

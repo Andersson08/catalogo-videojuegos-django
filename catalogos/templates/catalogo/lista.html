@@ -1,0 +1,35 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}
+Videojuegos
+{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Catálogo de videojuegos</h2>
+
+    <div class="contenedor">
+
+        {% for juego in videojuegos %}
+
+        <article class="juego">
+
+            <h3>{{ juego.nombre }}</h3>
+
+            <p><strong>Género:</strong> {{ juego.genero }}</p>
+
+            <p><strong>Precio:</strong> ${{ juego.precio }}</p>
+
+            <a href="{% url 'detalle' juego.id %}">
+                Ver detalles
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
